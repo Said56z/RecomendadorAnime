@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Anime Expert System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Anime Expert System</h1>
+
+    <form method="POST">
+
+        <!-- GENERO -->
+
+        <div class="question">
+
+            <label>Género favorito</label>
+
+            <select name="genero">
+
+                <option value="accion"
+                {% if genero == "accion" %}selected{% endif %}>
+                Acción
+                </option>
+
+                <option value="romance"
+                {% if genero == "romance" %}selected{% endif %}>
+                Romance
+                </option>
+
+                <option value="aventura"
+                {% if genero == "aventura" %}selected{% endif %}>
+                Aventura
+                </option>
+
+                <option value="misterio"
+                {% if genero == "misterio" %}selected{% endif %}>
+                Misterio
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- DURACION -->
+
+        <div class="question">
+
+            <label>Duración</label>
+
+            <select name="duracion">
+
+                <option value="corto"
+                {% if duracion == "corto" %}selected{% endif %}>
+                Corto
+                </option>
+
+                <option value="largo"
+                {% if duracion == "largo" %}selected{% endif %}>
+                Largo
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- TONO -->
+
+        <div class="question">
+
+            <label>Tono</label>
+
+            <select name="tono">
+
+                <option value="serio"
+                {% if tono == "serio" %}selected{% endif %}>
+                Serio
+                </option>
+
+                <option value="divertido"
+                {% if tono == "divertido" %}selected{% endif %}>
+                Divertido
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- PELEAS -->
+
+        <div class="question">
+
+            <label>¿Quieres peleas?</label>
+
+            <select name="peleas">
+
+                <option value="si"
+                {% if peleas == "si" %}selected{% endif %}>
+                Sí
+                </option>
+
+                <option value="no"
+                {% if peleas == "no" %}selected{% endif %}>
+                No
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- ROMANCE -->
+
+        <div class="question">
+
+            <label>¿Quieres romance?</label>
+
+            <select name="romance">
+
+                <option value="si"
+                {% if romance == "si" %}selected{% endif %}>
+                Sí
+                </option>
+
+                <option value="no"
+                {% if romance == "no" %}selected{% endif %}>
+                No
+                </option>
+
+            </select>
+
+        </div>
+
+        <button type="submit">
+
+            Recomendar Anime
+
+        </button>
+
+    </form>
+
+    {% if resultado %}
+
+    <div class="card">
+
+        <img
+        src="{{ url_for('static', filename='img/' + imagen) }}">
+
+        <div class="info">
+
+            <h2>{{ resultado }}</h2>
+
+            <p>{{ descripcion }}</p>
+
+            <p>{{ mensaje_lisp }}</p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
